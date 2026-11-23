@@ -9,4 +9,3 @@ smash hit
 
 Lonelier Pong tried to top the loneliness and sadness of the original.
 
-
