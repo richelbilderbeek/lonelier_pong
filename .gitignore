@@ -9,3 +9,4 @@ processing-*
 
 # Copied from the project root when building the website
 docs/game/lonelier_pong.pde
+itch_build
