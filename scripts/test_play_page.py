@@ -32,7 +32,9 @@ def main():
             data = numpy.frombuffer(frame.screenshot(), numpy.uint8)
             gray = cv2.imdecode(data, cv2.IMREAD_GRAYSCALE)
             is_dark = gray < 128
-            lines = numpy.flatnonzero(is_dark.mean(axis=0) > 0.95)
+            # Ignore the border around the game
+            is_dark[:, :2] = is_dark[:, -1:] = False
+            lines = numpy.flatnonzero(is_dark[2:-2].mean(axis=0) > 0.95)
             if len(lines) == 0 or len(lines) > 10:
                 return None, None
             paddle = "left" if lines[0] < 300 else "right"
