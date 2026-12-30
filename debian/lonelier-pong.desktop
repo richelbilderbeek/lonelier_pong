@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lonelier Pong
+GenericName=Pong game for one player
+Comment=Play pong against yourself
+Exec=/usr/games/lonelier_pong
+Icon=lonelier-pong
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=pong;ball;paddle;lonely;

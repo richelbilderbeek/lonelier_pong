@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+# './build.sh' has built the game already
+override_dh_auto_clean override_dh_auto_configure override_dh_auto_build override_dh_auto_test:
+
+override_dh_auto_install:
+	install -D debian/lonelier_pong.sh debian/lonelier-pong/usr/games/lonelier_pong
+	install -D -m 644 build/lonelier_pong.jar debian/lonelier-pong/usr/share/lonelier-pong/lonelier_pong.jar
+	install -D -m 644 build/core.jar debian/lonelier-pong/usr/share/lonelier-pong/core.jar
+	install -D -m 644 debian/lonelier-pong.desktop debian/lonelier-pong/usr/share/applications/lonelier-pong.desktop
+	install -D -m 644 docs/ball.svg debian/lonelier-pong/usr/share/icons/hicolor/scalable/apps/lonelier-pong.svg

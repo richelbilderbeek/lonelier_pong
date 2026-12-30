@@ -5,8 +5,24 @@ application.linux64
 application.windows32
 application.windows64
 application.macosx
-processing-*
 
 # Copied from the project root when building the website
 docs/game/lonelier_pong.pde
 itch_build
+
+# Created by download_processing.sh, build.sh and test.sh
+/processing-4.3
+/processing.tgz
+/build/
+
+# Generated when building the website
+/docs/lonelier_pong.deb
+/docs/lonelier_pong_windows.zip
+/site/
+
+# Generated when building the Debian package
+/debian/.debhelper/
+/debian/lonelier-pong/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/*.substvars

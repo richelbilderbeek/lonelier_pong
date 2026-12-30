@@ -1,0 +1,94 @@
+/* The theme of the website matches the theme of the game:
+   black and white, with its ball and its paddle */
+
+:root {
+  --md-primary-fg-color: #fff;
+  --md-primary-fg-color--light: #fff;
+  --md-primary-fg-color--dark: #ddd;
+  --md-primary-bg-color: #000;
+  --md-primary-bg-color--light: #000000b3;
+  --md-accent-fg-color: #666;
+}
+
+.md-header {
+  border-bottom: 0.1rem solid #000;
+  box-shadow: none;
+}
+
+.md-footer,
+.md-footer-meta {
+  background: #000;
+}
+
+/* The title is the game: the ball and, at the right, the paddle */
+.md-typeset h1 {
+  position: relative;
+  border-right: 0.15rem solid #000;
+  color: #000;
+  line-height: 1.2;
+  min-height: 2.6rem;
+  overflow: hidden;
+  padding: 0.6rem 3.2rem 0.4rem 0;
+}
+
+.md-typeset h1::before {
+  content: "";
+  position: absolute;
+  right: 0.1rem;
+  top: 0;
+  width: 2.6rem;
+  height: 2.6rem;
+  background: url("../ball.svg") no-repeat center / contain;
+}
+
+@keyframes bounce {
+  50% { right: calc(100% - 2.6rem); }
+}
+
+/* Point at the title to play */
+@media (prefers-reduced-motion: no-preference) {
+  .md-typeset h1:hover::before {
+    animation: bounce 8s linear infinite;
+  }
+}
+
+.md-typeset h2 {
+  border-bottom: 0.1rem solid #000;
+}
+
+.md-content__inner.md-typeset a:not(.headerlink):not(.md-content__button) {
+  color: #000;
+  text-decoration: underline;
+}
+
+.md-nav__item .md-nav__link--active {
+  color: #000;
+  font-weight: 700;
+}
+
+/* Lists have the ball as bullets */
+.md-typeset ul:not([class]) > li {
+  list-style: none;
+  position: relative;
+}
+
+.md-typeset ul:not([class]) > li::before {
+  content: "";
+  position: absolute;
+  left: -1rem;
+  top: 0.4em;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 0.07rem solid #000;
+  border-radius: 50%;
+}
+
+.md-typeset img,
+.md-typeset iframe {
+  outline: 0.05rem solid #000;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: #000;
+  color: #fff;
+}
